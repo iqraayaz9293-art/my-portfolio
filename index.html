@@ -1,218 +1,632 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Iqra Ayaz — aspiring Business Analyst and Project Management professional.">
-  <title>Iqra Ayaz | Business Analysis & Project Management</title>
+  <meta name="description" content="Iqra Ayaz | Aspiring Business Analyst and Project Management Professional">
+  <title>Iqra Ayaz | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --navy: #14243a;
-      --blue: #285b91;
-      --blue-light: #eaf1f8;
-      --ink: #263548;
-      --muted: #64748b;
-      --paper: #f7f9fc;
-      --white: #ffffff;
-      --line: #e2e8f0;
-      --accent: #b78345;
+      --navy: #101d32;
+      --navy-light: #1b2d46;
+      --gold: #c5a675;
+      --ivory: #f7f3eb;
+      --white: #fffefa;
+      --text: #344054;
+      --muted: #727b89;
+      --border: #e8e1d6;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+
+    * {
       margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      line-height: 1.65;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
     }
-    a { color: inherit; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
-    header {
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(10px);
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      line-height: 1.7;
     }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { color: var(--navy); font-weight: 800; text-decoration: none; letter-spacing: -.4px; }
-    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; }
-    .navlinks a { text-decoration: none; color: var(--muted); font-size: .93rem; font-weight: 600; }
-    .navlinks a:hover { color: var(--blue); }
-    .hero { background: linear-gradient(125deg, #14243a 0%, #234d76 100%); color: white; padding: 100px 0 92px; }
-    .hero-grid { display: grid; grid-template-columns: 1.5fr .8fr; align-items: center; gap: 55px; }
-    .eyebrow { color: #d9b98f; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
-    h1 { font-size: clamp(2.7rem, 6vw, 4.6rem); line-height: 1.08; margin: 14px 0 18px; letter-spacing: -2px; }
-    .hero p { max-width: 650px; color: #e1eaf3; font-size: 1.12rem; margin: 0 0 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; border: 1px solid transparent; }
-    .btn-light { background: white; color: var(--navy); }
-    .btn-outline { border-color: #a9bfd4; color: white; }
-    .profile-card { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); border-radius: 18px; padding: 28px; }
-    .monogram { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; background: #e7d4ba; color: var(--navy); font-size: 1.8rem; font-weight: 900; margin-bottom: 20px; }
-    .profile-card strong { display: block; font-size: 1.15rem; }
-    .profile-card span { color: #d5e1ec; font-size: .93rem; }
-    section { padding: 76px 0; }
-    .section-head { max-width: 680px; margin-bottom: 32px; }
-    .section-head .eyebrow { color: var(--blue); }
-    h2 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.45rem); line-height: 1.2; margin: 8px 0 12px; letter-spacing: -.7px; }
-    .section-head p, .about p { color: var(--muted); margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 34px; align-items: start; }
-    .panel { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
-    .facts { display: grid; gap: 16px; }
-    .fact { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-    .fact:last-child { border: 0; padding: 0; }
-    .fact small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: .72rem; font-weight: 800; }
-    .fact strong { color: var(--navy); }
-    .skills { background: white; }
-    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .skill { border: 1px solid var(--line); border-radius: 12px; padding: 19px; background: #fff; }
-    .skill b { display: block; color: var(--navy); margin-bottom: 5px; }
-    .skill span { color: var(--muted); font-size: .9rem; }
-    .project-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 30px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
-    .project-card h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.35rem; }
-    .project-card p { color: var(--muted); margin: 0 0 18px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { background: var(--blue-light); color: var(--blue); border-radius: 999px; padding: 5px 11px; font-size: .8rem; font-weight: 700; }
-    .status { color: #8b5e28; background: #fbf2e7; border-radius: 999px; padding: 6px 11px; font-size: .78rem; font-weight: 800; white-space: nowrap; }
-    .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .learning-grid .panel h3 { color: var(--navy); margin: 0 0 8px; }
-    .learning-grid .panel p { color: var(--muted); margin: 0; font-size: .94rem; }
-    .contact { background: var(--navy); color: white; }
-    .contact h2 { color: white; }
-    .contact p { color: #d6e0ea; max-width: 650px; }
-    .contact .btn { margin-top: 12px; }
-    footer { padding: 22px 0; color: var(--muted); font-size: .88rem; text-align: center; }
-    @media (max-width: 760px) {
-      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
-      .navlinks { gap: 12px 17px; }
-      .hero { padding: 70px 0; }
-      .hero-grid, .about-grid { grid-template-columns: 1fr; }
-      .profile-card { max-width: 420px; }
-      .skill-grid { grid-template-columns: repeat(2, 1fr); }
-      .learning-grid { grid-template-columns: 1fr; }
-      .project-card { grid-template-columns: 1fr; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    @media (max-width: 420px) {
-      .skill-grid { grid-template-columns: 1fr; }
-      .wrap { width: min(100% - 28px, 1100px); }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 254, 250, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 105px 0 100px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 67px);
+      line-height: 1.13;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero-description {
+      max-width: 600px;
+      color: #d5dce6;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 23px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      background: #dfc69d;
+      transform: translateY(-2px);
+    }
+
+    .profile-card {
+      border: 1px solid rgba(197, 166, 117, 0.55);
+      padding: 35px;
+      text-align: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .monogram {
+      width: 125px;
+      height: 125px;
+      margin: 0 auto 20px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 45px;
+      color: var(--gold);
+    }
+
+    .profile-card h3 {
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .profile-card p {
+      color: #c5ceda;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: 36px;
+      color: var(--navy);
+    }
+
+    .about-text {
+      max-width: 850px;
+      font-size: 16px;
+    }
+
+    .about-text p + p {
+      margin-top: 15px;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 23px;
+      border-radius: 5px;
+    }
+
+    .value-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .skills-section {
+      background: var(--white);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 25px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    .skill-card h3 {
+      font-size: 21px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .skill-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      max-width: 780px;
+    }
+
+    .project-top {
+      background: var(--navy);
+      color: var(--white);
+      padding: 28px;
+    }
+
+    .project-top h3 {
+      font-size: 26px;
+      margin-bottom: 7px;
+    }
+
+    .project-top p {
+      color: #d5dce6;
+      font-size: 14px;
+    }
+
+    .project-body {
+      padding: 28px;
+    }
+
+    .project-body p {
+      margin-bottom: 17px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 20px 0;
+    }
+
+    .tag {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status {
+      color: #876b3f;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .learning-section {
+      background: var(--white);
+    }
+
+    .learning-card {
+      max-width: 780px;
+      padding: 27px;
+      background: var(--ivory);
+      border-left: 4px solid var(--gold);
+    }
+
+    .learning-card h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .learning-card p {
+      color: var(--muted);
+    }
+
+    .contact-content {
+      background: var(--navy);
+      color: var(--white);
+      padding: 45px;
+      border-radius: 7px;
+    }
+
+    .contact-content h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .contact-content p {
+      color: #d5dce6;
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .contact-links a {
+      color: var(--gold);
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #0b1525;
+      color: #aeb8c6;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        max-width: 350px;
+      }
+
+      .values, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        padding: 14px 0;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .contact-content {
+        padding: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <nav class="wrap">
-      <a class="brand" href="#home">IQRA AYAZ</a>
-      <div class="navlinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#learning">Learning</a><a href="#contact">Contact</a>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">IA<span>.</span></a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#learning">Learning</a>
+        <a href="#contact">Contact</a>
       </div>
-    </nav>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-content">
+      <div>
+        <p class="eyebrow">Business Analysis · Project Management</p>
+
+        <h1>Turning Data Into <span>Decisions.</span><br>Ideas Into Impact.</h1>
+
+        <p class="hero-description">
+          Hello, I'm Iqra Ayaz. I bring analytical thinking, structured
+          problem-solving, and a passion for understanding business needs.
+          My focus is on transforming information into clear insights
+          and practical solutions.
+        </p>
+
+        <a class="button" href="#projects">Explore My Work</a>
+      </div>
+
+      <div class="profile-card">
+        <div class="monogram">IA</div>
+        <h3>Iqra Ayaz</h3>
+        <p>Aspiring Business Analyst</p>
+        <p>Project Management Enthusiast</p>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Business Analysis · Project Management · Data Analytics</div>
-          <h1>Hi, I'm Iqra Ayaz.</h1>
-          <p>I'm building my skills in business analysis, project management, and data analytics. I enjoy understanding business needs, working with information, and turning findings into clear, practical insights.</p>
-          <div class="actions">
-            <a class="btn btn-light" href="#projects">Explore my work</a>
-            <a class="btn btn-outline" href="https://github.com/iqraayaz9293-art" target="_blank" rel="noopener">View GitHub</a>
-          </div>
-        </div>
-        <aside class="profile-card">
-          <div class="monogram">IA</div>
-          <strong>Emerging Business Analyst</strong>
-          <span>Developing practical skills through coursework and portfolio projects.</span>
-        </aside>
-      </div>
-    </section>
-
     <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">A little about me</div>
-          <h2>Curious about how businesses work — and how data can help.</h2>
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">A Little About Me</p>
+          <h2>Curious Mind. Purposeful Work.</h2>
         </div>
-        <div class="about-grid">
-          <div class="panel about">
-            <p>I'm currently studying Data Analytics with AI at IEC and developing a foundation across data analysis, business analysis, and project management. My interests include understanding requirements, documenting processes, tracking project activities, and communicating insights clearly.</p>
-            <p style="margin-top:14px">This portfolio is a place to share my learning journey, practical projects, and the skills I'm developing as I work towards opportunities in Business Analysis and Project Management.</p>
+
+        <div class="about-text">
+          <p>
+            I am building my skills at the intersection of business analysis,
+            data analytics, and project management. I enjoy understanding
+            problems, organizing information, and exploring how data can
+            support better decisions.
+          </p>
+
+          <p>
+            Through practical projects and continuous learning, I am developing
+            my ability to translate business needs into structured requirements,
+            meaningful analysis, and actionable outcomes.
+          </p>
+        </div>
+
+        <div class="values">
+          <div class="value-card">
+            <h3>Analytical Thinking</h3>
+            <p>Looking beyond numbers to understand patterns, problems, and opportunities.</p>
           </div>
-          <div class="panel facts">
-            <div class="fact"><small>Career interests</small><strong>Business Analysis & Project Management</strong></div>
-            <div class="fact"><small>Current learning</small><strong>Data Analytics with AI · IEC</strong></div>
-            <div class="fact"><small>Approach</small><strong>Analytical · Responsible · Curious</strong></div>
+
+          <div class="value-card">
+            <h3>Honest Communication</h3>
+            <p>Believing in clarity, responsibility, and transparent teamwork.</p>
+          </div>
+
+          <div class="value-card">
+            <h3>Continuous Learning</h3>
+            <p>Staying curious, adapting, and improving through practical experience.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="skills" id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Capabilities in progress</div>
-          <h2>Skills & tools</h2>
-          <p>Tools and professional practices I'm learning and applying through coursework and projects.</p>
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">My Capabilities</p>
+          <h2>Skills & Tools</h2>
         </div>
-        <div class="skill-grid">
-          <div class="skill"><b>SQL</b><span>Queries, relational data, and database analysis</span></div>
-          <div class="skill"><b>Python</b><span>Data analysis and working with datasets</span></div>
-          <div class="skill"><b>Power BI</b><span>Dashboards, reporting, and KPIs</span></div>
-          <div class="skill"><b>Excel</b><span>Data cleaning and analysis</span></div>
-          <div class="skill"><b>Requirements</b><span>Business needs and documentation</span></div>
-          <div class="skill"><b>Project tracking</b><span>Tasks, risks, and progress monitoring</span></div>
-          <div class="skill"><b>Communication</b><span>Presentations and clear documentation</span></div>
-          <div class="skill"><b>Problem solving</b><span>Structured and analytical thinking</span></div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Business Analysis</h3>
+            <p>Business requirements, BRD, FRD, user stories, acceptance criteria, RTM, and process analysis.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Data Analytics</h3>
+            <p>SQL, Python, data cleaning, exploratory data analysis, and insight generation.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Project Management</h3>
+            <p>Project planning, task tracking, stakeholder analysis, risks, and documentation.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Data Visualization</h3>
+            <p>Power BI, dashboard planning, KPI analysis, and data storytelling.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Productivity</h3>
+            <p>Microsoft Excel, Word, PowerPoint, and professional documentation.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Communication</h3>
+            <p>Written communication, presentations, collaboration, and problem-solving.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Selected work</div>
-          <h2>Featured project</h2>
-          <p>A practical project bringing together data analysis and project management concepts.</p>
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Practical Experience</p>
+          <h2>Featured Project</h2>
         </div>
-        <article class="project-card">
-          <div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <p class="eyebrow">Portfolio Project</p>
             <h3>IT Project Portfolio Analytics</h3>
-            <p>A portfolio project focused on analyzing IT project performance, task progress, requirements, risks, issues, and project KPIs. Planned work includes data preparation, SQL analysis, Python exploration, Power BI reporting, and business analysis documentation.</p>
-            <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Business Analysis</span></div>
-            <p style="margin-top:16px;font-size:.9rem">The project is currently in development. Further analysis and deliverables will be added as they are completed.</p>
-            <a class="btn btn-light" style="background:#eaf1f8;color:#234d76;margin-top:4px" href="https://github.com/iqraayaz9293-art" target="_blank" rel="noopener">Visit my GitHub</a>
+            <p>Connecting project data with meaningful business insights.</p>
           </div>
-          <span class="status">In development</span>
-        </article>
+
+          <div class="project-body">
+            <p>
+              A hands-on project focused on analyzing IT project portfolio
+              data to explore project performance, task progress, risks,
+              requirements, and change management.
+            </p>
+
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Business Analysis</span>
+              <span class="tag">Project Management</span>
+            </div>
+
+            <p class="status">Currently in development</p>
+
+            <a class="button"
+               href="https://github.com/iqraayaz9293-art"
+               target="_blank"
+               rel="noopener noreferrer">
+              View My GitHub
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="learning" class="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Professional development</div>
-          <h2>What I'm learning</h2>
+    <section class="learning-section" id="learning">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Growing Every Day</p>
+          <h2>Learning Journey</h2>
         </div>
-        <div class="learning-grid">
-          <div class="panel"><h3>Data Analytics</h3><p>Building skills in data preparation, SQL, Python, analysis, and visualization.</p></div>
-          <div class="panel"><h3>Business Analysis</h3><p>Learning requirements documentation, process understanding, user stories, and acceptance criteria.</p></div>
-          <div class="panel"><h3>Project Management</h3><p>Developing knowledge of project planning, task tracking, risks, and performance reporting.</p></div>
+
+        <div class="learning-card">
+          <h3>Data Analytics with AI</h3>
+          <p>
+            Currently developing practical knowledge in data analytics,
+            SQL, Python, visualization, and AI-supported analytical workflows.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="eyebrow">Let's connect</div>
-        <h2>Thank you for visiting.</h2>
-        <p>I'm continuing to learn, build practical projects, and grow towards opportunities in Business Analysis and Project Management. You can explore my work on GitHub.</p>
-        <a class="btn btn-light" href="https://github.com/iqraayaz9293-art" target="_blank" rel="noopener">Connect on GitHub</a>
+    <section id="contact">
+      <div class="container">
+        <div class="contact-content">
+          <p class="eyebrow">Let's Connect</p>
+          <h2>Open to Learning & Opportunities</h2>
+
+          <p>
+            I am interested in opportunities where I can contribute,
+            learn from experienced teams, and grow in business analysis
+            and project management.
+          </p>
+
+          <div class="contact-links">
+            <a href="https://github.com/iqraayaz9293-art"
+               target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+
+            <a href="mailto:YOUR_EMAIL_ADDRESS">Email Me ↗</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap">© 2026 Iqra Ayaz · Personal Portfolio</div></footer>
+  <footer>
+    <p>© 2027 Iqra Ayaz. Built with purpose and a passion for learning.</p>
+  </footer>
+
 </body>
 </html>
